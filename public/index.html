@@ -649,6 +649,7 @@
     const observer = new MutationObserver(() => {
       const heroFixed = fixHero();
       const packInjected = inject18Pack();
+      injectMangaCarousels(); // Junta os carrosseis em: Quadrinhos e Mangás/Manhwas
       injectFeatures(); // Chama sempre pois o React pode abrir popups e os LIs aparecem dinamicamente
       injectFAQKindle(); // Garante o FAQ ali em baixo
       applyScrollReveal(); // Aplica o efeito de aparecer aos poucos (reveal)
