@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+  <title>Império dos Quadrinhos</title>
+  <link rel="icon" type="image/jpeg" href="images/favicon.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="module" crossorigin="" src="js/index-CQA2LeqJ.js"></script>
+  <link rel="stylesheet" crossorigin="" href="css/index-SLSgNLCN.css">
+
+  <!-- UTMify Pixel -->
+  <script>
+    window.pixelId = "69ec153f6a745d2a93c608ac";
+    var a = document.createElement("script");
+    a.setAttribute("async", "");
+    a.setAttribute("defer", "");
+    a.setAttribute("src", "https://cdn.utmify.com.br/scripts/pixel/pixel.js");
+    document.head.appendChild(a);
+  </script>
+
+  <!-- UTMify Tracking Script -->
+  <script src="https://cdn.utmify.com.br/scripts/utms/latest.js" data-utmify-prevent-xcod-sck data-utmify-prevent-subids
+    async defer></script>
+</head>
+
+<body>
+  <div id="root"></div>
+
+
+
+  <style>
+    /* Correção do popup no mobile para permitir rolagem e destacar o botão X */
+    .fixed.inset-0.z-\[200\] {
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: flex-start !important;
+      align-items: center !important;
+      padding: 1rem 0 !important;
+    }
+
+    .fixed.inset-0.z-\[200\]::before,
+    .fixed.inset-0.z-\[200\]::after {
+      content: '';
+      margin: auto;
+    }
+
+    .fixed.inset-0.z-\[200\]>div {
+      margin: auto !important;
+      flex-shrink: 0 !important;
+    }
+
+    .fixed.inset-0.z-\[200\] button.absolute.top-4.right-4 {
+      background: #ff4500 !important;
+      color: white !important;
+      border-radius: 50% !important;
+      width: 44px !important;
+      height: 44px !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      top: 15px !important;
+      right: 15px !important;
+      opacity: 1 !important;
+      z-index: 999 !important;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.8) !important;
+    }
+
+
+  </style>
+
+  <script>
+
+    // MÁGICA DO TÍTULO: O texto "Império dos Quadrinhos" fica no logotipo do topo (navbar).
+    // Vamos transformá-lo num banner gigante e centralizado.
+    function fixHero() {
+      const logoLink = document.querySelector('a.flex.items-center.gap-3.group');
+
+      if (logoLink && !logoLink.dataset.fixed) {
+        logoLink.dataset.fixed = "true";
+
+        // 1. Centraliza e arruma o contêiner do logotipo
+        logoLink.style.display = 'flex';
+        logoLink.style.flexDirection = 'column';
+        logoLink.style.alignItems = 'center';
+        logoLink.style.justifyContent = 'center';
+        logoLink.style.width = '100%';
+        logoLink.style.marginTop = '-10px'; // Puxa pra cima
+        logoLink.style.marginBottom = '30px';
+
+        // 2. Transforma o ícone pequeno do Spiderman num ícone Grande e Redondo
+        const img = logoLink.querySelector('img');
+        if (img) {
+          img.style.width = '280px';   // Aumentado ainda mais
+          img.style.height = '280px';  // Aumentado ainda mais
+          img.style.borderRadius = '50%';
+          img.style.objectFit = 'cover';
+          img.style.border = '5px solid #ff4500'; // Borda um pouco mais grossa
+          img.style.boxShadow = '0 0 35px rgba(255, 69, 0, 0.8)';
+          img.style.marginBottom = '25px'; // Empurra o texto um pouco pra baixo
+
+          // Remove as classes do tema do React que tentam prender o tamanho dele
+          img.className = '';
+          if (img.parentElement && img.parentElement.tagName === 'DIV') {
+            img.parentElement.className = '';
+          }
+        }
+
+        // 3. Aumenta fortemente o Nome da Loja
+        const textSpan = logoLink.querySelector('span.text-xl');
+        if (textSpan) {
+          textSpan.style.fontSize = 'clamp(3.5rem, 9vw, 6.5rem)'; // Aumentado bastante
+          textSpan.style.lineHeight = '1';
+          textSpan.style.textAlign = 'center';
+          textSpan.style.display = 'block';
+          textSpan.style.textShadow = '0px 6px 20px rgba(0,0,0,0.9)'; // Destaque extra
+        }
+
+        // 4. Centraliza todo o cabeçalho (Header/Nav) e remove função "Sticky"
+        // Isso garante que essa logo gigante vai ficar no topo centrada, e ao girar a tela pra baixo ela sobe normalmente.
+        const nav = document.querySelector('nav');
+        if (nav) {
+          nav.classList.remove('sticky', 'fixed');
+          nav.style.position = 'relative';
+          nav.style.display = 'flex';
+          nav.style.justifyContent = 'center';
+        }
+
+        return true; // Feito!
+      }
+      return false;
+    }
+
+    // ROLAGEM SUAVE DOS BOTÕES: Intercepta na fase de CAPTURA para bloquear o pulo nativo do site/React
+    document.addEventListener('click', (e) => {
+      // Encontra o link/botão exato clicado
+      const btn = e.target.closest('button, a, div[role="button"]');
+      if (btn && btn.textContent && (btn.tagName === 'A' || btn.tagName === 'BUTTON' || btn.getAttribute('role') === 'button')) {
+        const text = btn.textContent.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+        // O SEGREDO DA FALHA ESTAVA AQUI: O botão não se chama apenas "quero meu acesso". 
+        // Muitas vezes chamamos a atenção com "ACESSO VITALÍCIO" ou similares nas capas!
+        if (text.includes('acesso')) {
+          // Ignora se for uma pergunta do FAQ (ex: "Como terei acesso?")
+          if (text.includes('?')) return;
+
+          e.preventDefault();
+          e.stopPropagation(); // BLOQUEIA O REACT DE ENVIAR O PULO RÁPIDO DELE
+          e.stopImmediatePropagation();
+
+          let targetElement = null;
+
+          // Vai caçar a seção correta da página onde os planos e preços ficam
+          const headers = document.querySelectorAll('h1, h2, h3, h4, span, button');
+          for (const el of headers) {
+            const hText = el.textContent.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+            // Procura exatamente pelo título da área de preços ou botões de compra imediatos
+            if (hText.includes('qual pacote') || hText.includes('comprar basico') || hText.includes('comprar completo')) {
+              targetElement = el;
+              break;
+            }
+          }
+
+          // Se falhar no cabeçalho, procura diretamente quem tem cifrão "R$" no texto principal
+          if (!targetElement) {
+            const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+            let n;
+            while (n = walker.nextNode()) {
+              if (n.nodeValue.includes('R$') && n.nodeValue.match(/[0-9]/)) {
+                targetElement = n.parentElement;
+                break;
+              }
+            }
+          }
+
+          // Função customizada para forçar a rolagem REALMENTE LENTA E SUAVE
+          function slowScrollTo(targetPosition) {
+            const startPosition = window.pageYOffset;
+            const distance = targetPosition - startPosition;
+            let startTime = null;
+
+            // Rolagem rápida e dinâmica para não atrasar a conversão do lead (dura no máximo 0.6s)
+            const duration = Math.min(600, Math.max(300, Math.abs(distance) * 0.2));
+
+            function animation(currentTime) {
+              if (startTime === null) startTime = currentTime;
+              const timeElapsed = currentTime - startTime;
+              const run = easeInOutSine(timeElapsed, startPosition, distance, duration);
+              window.scrollTo(0, run);
+              if (timeElapsed < duration) {
+                requestAnimationFrame(animation);
+              }
+            }
+
+            // Curva Sine é excelente porque não acelera bruscamente no meio igual a Quad, garantindo a passagem devagar
+            function easeInOutSine(t, b, c, d) {
+              return -c / 2 * (Math.cos(Math.PI * t / d) - 1) + b;
+            }
+
+            requestAnimationFrame(animation);
+          }
+
+          if (targetElement) {
+            const rect = targetElement.getBoundingClientRect();
+
+            // O GRANDE SEGREDO REVELADO AQUI:
+            // Quando mirávamos o "container" antigo, o CSS moderno adicionava um preenchimento (margem invisível) enorme em cima, 
+            // fazendo aparecer muito espaço vazio superior e consequentemente empurrando a caixa do plano para a parte de baixo da tela, cortando-a ao meio!
+            // Agora, a rolagem vai buscar com visão de mira a laser ÚNICA E EXCLUSIVAMENTE a frase do título do preço.
+            // Colocando o título quase colado no teto da tela (-20px), sobra espaço máximo possível na parte de baixo para que ambos os cartões dos planos caibam inteiros de uma só vez na visão do cliente.
+            const topPos = rect.top + window.scrollY - 20;
+
+            // Executa a rolagem
+            slowScrollTo(topPos);
+          } else {
+            slowScrollTo(document.body.scrollHeight);
+          }
+        }
+
+        // CORREÇÃO PARA SAFARI/IOS (FORÇAR REDIRECIONAMENTO NATIVO)
+        // O Safari iOS freqüentemente bloqueia ou ignora 'onClick' do React em botões quando mudam a URL diretamente.
+        // Aqui nós pegamos o botão pelo texto dele e injetamos o redirecionamento com força bruta diretamente na API do navegador!
+        if (text.includes('quero o completo') && text.includes('10')) {
+          e.preventDefault();
+          e.stopPropagation();
+          window.location.href = 'https://seguro.imperiodosquadrinhos.site/r/F48FUET21Z' + window.location.search;
+        } else if (text.includes('prefiro o basico')) {
+          e.preventDefault();
+          e.stopPropagation();
+          window.location.href = 'https://seguro.imperiodosquadrinhos.site/r/ARP1TX8AP9' + window.location.search;
+        } else if (text.includes('comprar completo agora')) {
+          e.preventDefault();
+          e.stopPropagation();
+          window.location.href = 'https://seguro.imperiodosquadrinhos.site/r/DE7SUE7HHQ' + window.location.search;
+        }
+      }
+    }, true); // ATENÇÃO: O `true` no final (useCapture) é que faz este script rodar ANTES do botão clicar na real.
+
+    let pack18Injected = false;
+    function inject18Pack() {
+      if (pack18Injected) return true;
+      const headers = document.querySelectorAll('h1, h2, h3, h4');
+      let pricingHeader = null;
+      for (const el of headers) {
+        if (el.textContent.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").includes('qual pacote')) {
+          pricingHeader = el;
+          break;
+        }
+      }
+      if (pricingHeader) {
+        const pricingContainer = pricingHeader.closest('.w-full.max-w-6xl') || pricingHeader.parentElement.parentElement;
+        if (pricingContainer && pricingContainer.parentNode) {
+          const packHtml = `
+            <div id="bonus-18-pack" style="width: 100%; max-width: 1150px; margin: 80px auto 40px auto; padding: 40px 20px; text-align: center; color: white; background: radial-gradient(circle at top, rgba(30,10,10,0.85) 0%, rgba(10,5,5,1) 100%); border: 2px solid #ff4500; border-radius: 20px; box-shadow: 0 0 50px rgba(255, 69, 0, 0.2); display: flex; flex-direction: column; align-items: center; position: relative; z-index: 10;">
+
+              <h2 style="font-size: clamp(1.8rem, 4.5vw, 2.6rem); font-weight: 800; font-family: 'Inter', sans-serif; margin-bottom: 40px; text-transform: uppercase; letter-spacing: 1px; text-shadow: 0 4px 15px rgba(255,40,0,0.4); color: #fff; line-height: 1.3;">
+                🎁  <span style="color: #ffaa00;">SEUS BÔNUS EXCLUSIVOS</span> DE HOJE:
+              </h2>
+              
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; width: 100%;">
+                
+                <!-- Box 1 -->
+                <div style="background: rgba(15, 10, 15, 0.95); border: 1px solid #331111; border-top: 4px solid #ffaa00; border-radius: 16px; padding: 25px 20px; transition: transform 0.3s ease, box-shadow 0.3s ease; box-shadow: 0 10px 30px rgba(0,0,0,0.8); cursor: default; overflow: hidden; display: flex; flex-direction: column; align-items: center;" onmouseover="this.style.transform='translateY(-8px)'; this.style.boxShadow='0 15px 35px rgba(255,170,0,0.15)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 10px 30px rgba(0,0,0,0.8)'">
+                   <img src="images/pack_disney.jpg" style="width: 100%; max-width: 250px; border-radius: 12px; margin-bottom: 20px; box-shadow: 0 8px 20px rgba(0,0,0,0.6);" alt="Pack Retrô Disney">
+                   <h3 style="font-size: 1.25rem; color: #ffdca0; margin-bottom: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; text-align: center;">🎁 Bônus 1: Pack Retrô Disney</h3>
+                   <p style="color: #b0b0bb; font-size: 0.95rem; line-height: 1.6; font-weight: 400; text-align: center;">Coleção completa com os maiores clássicos das HQs da Disney, edições especiais e aventuras nostálgicas em PT-BR.</p>
+                </div>
+                
+                <!-- Box 2 -->
+                <div style="background: rgba(15, 10, 15, 0.95); border: 1px solid #331111; border-top: 4px solid #00aaff; border-radius: 16px; padding: 25px 20px; transition: transform 0.3s ease, box-shadow 0.3s ease; box-shadow: 0 10px 30px rgba(0,0,0,0.8); cursor: default; overflow: hidden; display: flex; flex-direction: column; align-items: center;" onmouseover="this.style.transform='translateY(-8px)'; this.style.boxShadow='0 15px 35px rgba(0,170,255,0.15)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 10px 30px rgba(0,0,0,0.8)'">
+                   <img src="images/pack_monica.png" style="width: 100%; max-width: 250px; border-radius: 12px; margin-bottom: 20px; box-shadow: 0 8px 20px rgba(0,0,0,0.6);" alt="Turma da Mônica">
+                   <h3 style="font-size: 1.25rem; color: #a0dfff; margin-bottom: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;">🎁 Bônus 2: Turma da Mônica</h3>
+                   <p style="color: #b0b0bb; font-size: 0.95rem; line-height: 1.6; font-weight: 400;">Super Pack completo com mais de 500 gibis encantadores de todas as edições para a diversão de todos.</p>
+                </div>
+                
+              </div>
+            </div>
+          `;
+          const wrapper = document.createElement('div');
+          wrapper.innerHTML = packHtml.trim();
+          pricingContainer.parentNode.insertBefore(wrapper.firstChild, pricingContainer);
+          pack18Injected = true;
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function injectFeatures() {
+      const spans = document.querySelectorAll('span, p, div');
+      for (const span of spans) {
+
+        // 1. Modificar 'Acesso via Google Drive' para 'App Completo' apenas no Pro e Popup
+        if (span.textContent.includes('Acesso via Google Drive') && span.children.length === 0) {
+          const li = span.closest('li');
+          if (li && li.parentNode) {
+            const ulText = li.parentNode.textContent;
+            // Se NÃO for a oferta BÁSICA, nós transformamos o acesso via drive em acesso via App
+            const isBasic = ulText.includes('300GB') || ulText.includes('Acervo DC + Marvel');
+            if (!isBasic) {
+              span.innerHTML = '📱 Acesso Exclusivo pelo App Oficial';
+            } else {
+              span.innerHTML = '☁️ Acesso apenas via Google Drive';
+            }
+          }
+        }
+
+        // 2. Transformar menção a "Mangá" na lista em "Pack Retrô Disney"
+        if (span.textContent.includes('Mangá') && span.children.length === 0) {
+          const li = span.closest('li');
+          if (li && li.parentNode) {
+            const ulText = li.parentNode.textContent;
+            const isBasic = ulText.includes('300GB') || ulText.includes('Acervo DC + Marvel');
+            if (!isBasic) {
+              span.innerHTML = '🏰 Bônus: Pack Retrô Disney';
+            } else {
+              span.innerHTML = '🏰 Pack Retrô Disney';
+              
+              // Move para a "lista que não tem" (not included)
+              const card = li.closest('div.border, div.bg-gray-900') || li.parentElement.parentElement.parentElement;
+              if (card) {
+                const uls = card.querySelectorAll('ul');
+                if (uls.length > 1 && li.parentElement !== uls[1]) {
+                   uls[1].appendChild(li);
+                } else {
+                   const lastLi = li.parentElement.lastElementChild;
+                   if (lastLi && lastLi !== li) {
+                      const mySvg = li.querySelector('svg');
+                      const targetSvg = lastLi.querySelector('svg');
+                      if (mySvg && targetSvg) {
+                         mySvg.outerHTML = targetSvg.outerHTML; // Copia o X
+                      }
+                      
+                      // Copia classes do <li>
+                      li.className = lastLi.className;
+                      
+                      // Copia classes do texto (onde provavelmente está o line-through)
+                      const targetText = lastLi.querySelector('span, p');
+                      if (targetText) {
+                         span.className = targetText.className;
+                         // Garantia extra caso use inline style
+                         span.style.textDecoration = "line-through";
+                         span.style.opacity = targetText.style.opacity || "0.6";
+                      } else {
+                         span.style.textDecoration = "line-through";
+                      }
+                      
+                      li.parentElement.appendChild(li);
+                   }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+    function injectFAQKindle() {
+      if (document.getElementById('faq-kindle-wrapper')) return;
+      const btns = document.querySelectorAll('button');
+
+      for (const btn of btns) {
+        if (btn.textContent.includes('garantia se eu não gostar')) {
+          const borderDiv = btn.closest('.border');
+          if (borderDiv) {
+            // 1. Como era o último, não tinha margem. Adiciona a margem para separar da nova pergunta!
+            borderDiv.style.marginBottom = '1rem';
+
+            const kindleFaq = borderDiv.cloneNode(true);
+            kindleFaq.id = 'faq-kindle-wrapper';
+
+            // Remove possíveis atributos do React para evitar conflito
+            kindleFaq.removeAttribute('data-state');
+            const clonedBtn = kindleFaq.querySelector('button');
+
+            if (clonedBtn) {
+              clonedBtn.removeAttribute('data-state');
+              clonedBtn.removeAttribute('aria-expanded');
+              clonedBtn.removeAttribute('aria-controls');
+
+              // Troca o texto da pergunta
+              const spans = clonedBtn.querySelectorAll('span');
+              for (const s of spans) {
+                if (s.textContent.includes('garantia') || s.textContent.length > 10) {
+                  s.textContent = 'Consigo ler no Kindle?';
+                } else if (s.textContent === '-' || s.textContent === '+') {
+                  s.textContent = '+';
+                  s.classList.add('faq-icon-kindle');
+                }
+              }
+
+              // Removemos eventuais partes vazias do React e RECRIAMOS A RESPOSTA MANUALMENTE DO ZERO
+              const oldAnswers = kindleFaq.querySelectorAll('div');
+              oldAnswers.forEach(d => d.remove());
+
+              const answerDiv = document.createElement('div');
+              answerDiv.className = "p-6 bg-white/5 border-t border-white/10 text-gray-300 leading-relaxed";
+              answerDiv.style.display = 'none';
+              answerDiv.style.borderTop = '1px solid rgba(255,255,255,0.1)';
+              answerDiv.innerHTML = '<strong>Sim, perfeitamente!</strong> Nossos arquivos compatíveis garantem que você possa enviar todo conteúdo que mais ama diretamente para o seu aparelho <strong>Kindle</strong> ou qualquer outro leitor digital que possuir, garantindo a sua leitura confortável onde quiser e de forma rápida!';
+
+              kindleFaq.appendChild(answerDiv);
+
+              clonedBtn.onclick = function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                const isClosed = answerDiv.style.display === 'none';
+                answerDiv.style.display = isClosed ? 'block' : 'none';
+                const icon = clonedBtn.querySelector('.faq-icon-kindle') || clonedBtn.querySelectorAll('span')[1];
+                if (icon) icon.textContent = isClosed ? '-' : '+';
+              };
+            }
+
+            borderDiv.insertAdjacentElement('afterend', kindleFaq);
+
+            // Limpa caso tenha sobrado o antigo bugado
+            const oldBug = document.getElementById('faq-kindle');
+            if (oldBug) oldBug.remove();
+
+            break;
+          }
+        }
+      }
+    }
+
+    function injectMangaCarousels() {
+      // Pega todas as imagens para agrupar os carrosseis por pai (já que são 4 linhas)
+      const allImgs = Array.from(document.querySelectorAll('img'));
+      const rowSet = new Set();
+      allImgs.forEach(img => {
+         const rowParent = img.closest('ul, .embla__container, [class*="animate"], .flex.gap-4, .flex.gap-6, .flex.gap-8');
+         if (rowParent && rowParent.children.length > 3) {
+             rowSet.add(rowParent);
+         }
+      });
+      
+      const uniqueRows = Array.from(rowSet);
+      
+      // Se tivermos as 4 linhas...
+      // Se tivermos as 4 linhas...
+      if (uniqueRows.length >= 4) {
+         const row1 = uniqueRows[0];
+         const row2 = uniqueRows[1];
+         const row3 = uniqueRows[2];
+         const row4 = uniqueRows[3];
+         
+         const row1Data = [
+            { title: "Homem-Aranha: A Última Caçada", src: "images/hq_cover_1.jpg", cat: "MARVEL", color: "#ff3333" },
+            { title: "Guerra Civil", src: "images/hq_cover_2.jpg", cat: "MARVEL", color: "#ff3333" },
+            { title: "Desafio Infinito", src: "images/hq_cover_3.jpg", cat: "MARVEL", color: "#ff3333" },
+            { title: "X-Men: A Saga da Fênix Negra", src: "images/hq_cover_5.jpg", cat: "MARVEL", color: "#ff3333" },
+            { title: "Demolidor: A Queda", src: "images/hq_cover_8.jpg", cat: "MARVEL", color: "#ff3333" },
+            { title: "Vingadores: A Queda", src: "images/hq_cover_9.jpg", cat: "MARVEL", color: "#ff3333" },
+            { title: "Guerras Secretas", src: "images/hq2_cover_1.jpg", cat: "MARVEL", color: "#ff3333" },
+            { title: "Dinastia M", src: "images/hq2_cover_2.jpg", cat: "MARVEL", color: "#ff3333" },
+            { title: "Velho Logan", src: "images/hq2_cover_3.jpg", cat: "MARVEL", color: "#ff3333" },
+            { title: "Invasão Secreta", src: "images/hq2_cover_5.jpg", cat: "MARVEL", color: "#ff3333" }
+         ];
+
+         const row2Data = [
+            { title: "Batman: Ano Um", src: "images/hq_cover_0.jpg", cat: "DC COMICS", color: "#3388ff" },
+            { title: "O Cavaleiro das Trevas Retorna", src: "images/hq_cover_4.jpg", cat: "DC COMICS", color: "#3388ff" },
+            { title: "Superman: Red Son", src: "images/hq_cover_6.jpg", cat: "DC COMICS", color: "#3388ff" },
+            { title: "Ponto de Inflamação", src: "images/hq_cover_7.jpg", cat: "DC COMICS", color: "#3388ff" },
+            { title: "A Piada Mortal", src: "images/hq2_cover_0.jpg", cat: "DC COMICS", color: "#3388ff" },
+            { title: "Batman: A Corte das Corujas", src: "images/hq2_cover_4.jpg", cat: "DC COMICS", color: "#3388ff" },
+            { title: "A Morte do Superman", src: "images/hq2_cover_6.jpg", cat: "DC COMICS", color: "#3388ff" },
+            { title: "Crise nas Infinitas Terras", src: "images/hq2_cover_9.jpg", cat: "DC COMICS", color: "#3388ff" }
+         ];
+
+         const row3Data = [
+            { title: "Naruto", src: "images/manga_cover_1.jpg", cat: "Mangá", color: "#ffaa00" },
+            { title: "One Piece", src: "images/manga_cover_2.jpg", cat: "Mangá", color: "#ffaa00" },
+            { title: "Berserk", src: "images/manga_cover_3.jpg", cat: "Mangá", color: "#ffaa00" },
+            { title: "Jujutsu Kaisen", src: "images/manga_cover_4.jpg", cat: "Mangá", color: "#ffaa00" },
+            { title: "Demon Slayer", src: "images/manga_cover_5.jpg", cat: "Mangá", color: "#ffaa00" },
+            { title: "Vagabond", src: "images/manga_cover_6.jpg", cat: "Mangá", color: "#ffaa00" },
+            { title: "Attack on Titan", src: "images/manga2_cover_0.jpg", cat: "Mangá", color: "#ffaa00" },
+            { title: "Fullmetal Alchemist", src: "images/manga2_cover_1.jpg", cat: "Mangá", color: "#ffaa00" },
+            { title: "Tokyo Ghoul", src: "images/manga2_cover_2.jpg", cat: "Mangá", color: "#ffaa00" },
+            { title: "Hunter x Hunter", src: "images/manga2_cover_3.jpg", cat: "Mangá", color: "#ffaa00" }
+         ];
+
+         const row4Data = [
+            { title: "Solo Leveling", src: "images/manga_cover_0.jpg", cat: "Manhwa", color: "#44aa44" },
+            { title: "Omniscient Reader", src: "images/manga2_cover_5.jpg", cat: "Manhwa", color: "#44aa44" },
+            { title: "Tower of God", src: "images/manga2_cover_6.jpg", cat: "Manhwa", color: "#44aa44" },
+            { title: "The Beginning After The End", src: "images/manga2_cover_7.jpg", cat: "Manhwa", color: "#44aa44" },
+            { title: "God of High School", src: "images/manga2_cover_8.jpg", cat: "Manhwa", color: "#44aa44" },
+            { title: "The Boxer", src: "images/manga3_cover_0.jpg", cat: "Manhwa", color: "#44aa44" },
+            { title: "Eleceed", src: "images/manga3_cover_1.jpg", cat: "Manhwa", color: "#44aa44" },
+            { title: "Lookism", src: "images/manga3_cover_2.jpg", cat: "Manhwa", color: "#44aa44" },
+            { title: "Noblesse", src: "images/manga3_cover_4.jpg", cat: "Manhwa", color: "#44aa44" }
+         ];
+
+         function processRow(row, dataArray, prefix) {
+            let index = 0;
+            for (const card of row.children) {
+               const data = dataArray[index % dataArray.length];
+               const img = card.querySelector('img');
+               
+               if (img && !img.src.includes(data.src.split('/')[1])) {
+                  img.src = data.src;
+                  img.style.objectFit = "cover";
+                  img.srcset = "";
+               }
+               const cat = card.querySelector('span');
+               if (cat && cat.innerHTML !== data.cat) {
+                  cat.innerHTML = data.cat;
+                  cat.style.color = data.color;
+                  if(cat.style.borderColor) cat.style.borderColor = data.color;
+               }
+               const title = card.querySelector('h3, h4, p strong');
+               if (title && !title.dataset[prefix]) {
+                  title.innerHTML = data.title;
+                  title.dataset[prefix] = "true";
+               }
+               index++;
+            }
+         }
+
+         const combinedComics = [...row1Data, ...row2Data];
+         const combinedMangas = [...row3Data, ...row4Data];
+
+         if (!row1.dataset.merged) {
+            while (row2.children.length > 0) {
+               row1.appendChild(row2.children[0]);
+            }
+            row1.dataset.merged = "true";
+            
+            // Aumenta a duração para deixar mais devagar (pois agora tem o dobro de largura)
+            row1.style.animationDuration = "120s";
+
+            const row2Wrapper = row2.closest('.overflow-hidden') || row2.parentElement;
+            if (row2Wrapper && row2Wrapper !== row1.closest('.overflow-hidden')) {
+               row2Wrapper.style.display = 'none';
+            } else {
+               row2.style.display = 'none';
+            }
+         }
+
+         if (!row3.dataset.merged) {
+            while (row4.children.length > 0) {
+               row3.appendChild(row4.children[0]);
+            }
+            row3.dataset.merged = "true";
+            
+            // Inverte a direção do carrossel 2 (Mangás) para a direita
+            row3.classList.remove('animate-marquee-left');
+            row3.classList.add('animate-marquee-right');
+            
+            // Aumenta a duração para deixar mais devagar
+            row3.style.animationDuration = "140s";
+
+            const row4Wrapper = row4.closest('.overflow-hidden') || row4.parentElement;
+            if (row4Wrapper && row4Wrapper !== row3.closest('.overflow-hidden')) {
+               row4Wrapper.style.display = 'none';
+            } else {
+               row4.style.display = 'none';
+            }
+         }
+
+         processRow(row1, combinedComics, "modHq1");
+
+         // Injeta a Faixa Divisória (Banner) ANTES da linha 3
+         if (!document.getElementById('manga-banner-separator')) {
+            let insertTarget = row3;
+            // Pega o wrapper mais externo seguro antes da linha 3
+            if (insertTarget.parentElement && insertTarget.parentElement.children.length === 1) {
+               insertTarget = insertTarget.parentElement;
+            }
+            if (insertTarget.parentElement && insertTarget.parentElement.children.length === 1) {
+               insertTarget = insertTarget.parentElement;
+            }
+            
+            const banner = document.createElement('div');
+            banner.id = 'manga-banner-separator';
+            banner.style.width = '100%';
+            banner.style.padding = '5px 0';
+            banner.style.marginTop = '20px';
+            banner.style.marginBottom = '20px';
+            banner.style.textAlign = 'center';
+            banner.innerHTML = '<h3 style="color: #ffaa00; font-size: clamp(1rem, 2vw, 1.5rem); font-weight: 800; text-transform: uppercase; letter-spacing: 2px; text-shadow: 1px 1px 3px rgba(0,0,0,0.8); margin: 0;">🎌 MANGÁS E MANHWAS ÉPICOS</h3>';
+            
+            if (insertTarget.parentNode) {
+               insertTarget.parentNode.insertBefore(banner, insertTarget);
+            }
+         }
+
+         processRow(row3, combinedMangas, "modMg1");
+      }
+    }
+
+
+
+    let videoInjected = false;
+    function injectSneakPeekVideo() {
+      if (videoInjected) return true;
+      
+      // Encontra os carrosséis
+      const marquees = document.querySelectorAll('.animate-marquee-left, .animate-marquee-right');
+      if (marquees.length > 0) {
+        // Pega o último carrossel (Mangás)
+        const lastMarquee = marquees[marquees.length - 1];
+        const carouselContainer = lastMarquee.closest('.overflow-hidden') || lastMarquee.parentElement;
+        
+        if (carouselContainer && carouselContainer.parentNode) {
+          const videoHtml = `
+            <div id="sneak-peek-video" style="width: 100%; max-width: 800px; margin: 20px auto 60px auto; padding: 20px; text-align: center; display: flex; flex-direction: column; align-items: center; position: relative; z-index: 10;">
+              <h2 style="font-size: clamp(1.8rem, 4.5vw, 2.6rem); font-weight: 800; font-family: 'Inter', sans-serif; margin-bottom: 15px; text-transform: uppercase; letter-spacing: 1px; text-shadow: 0 4px 15px rgba(255,40,0,0.4); color: #fff; line-height: 1.3;">
+                📱 <span style="color: #ffaa00;">POR DENTRO</span> DO APP
+              </h2>
+              <p style="color: #d1d5db; font-size: 1.125rem; font-family: 'Inter', sans-serif; font-weight: 400; margin-bottom: 35px; max-width: 600px; line-height: 1.6;">
+                Dê uma espiada! Veja como é simples, rápido e prático ler seus quadrinhos favoritos com a nossa plataforma.
+              </p>
+              
+              <!-- Container do Vídeo 9:16 (Formato Reels/TikTok) -->
+              <div id="video-placeholder-container" style="width: 100%; max-width: 320px; aspect-ratio: 9/16; background: #0a0a0a; border: 4px solid #222; border-radius: 24px; box-shadow: 0 15px 40px rgba(0,0,0,0.7), 0 0 30px rgba(255, 170, 0, 0.15); overflow: hidden; position: relative; display: flex; justify-content: center; align-items: center; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
+                 
+                 <div id="ifr_6a220893c5d8bc5731dbe82b_wrapper" style="width: 100%; height: 100%;"> 
+                    <div style="position: relative; width: 100%; height: 100%;" id="ifr_6a220893c5d8bc5731dbe82b_aspect"> 
+                       <iframe frameborder="0" allowfullscreen src="about:blank" id="ifr_6a220893c5d8bc5731dbe82b" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" referrerpolicy="origin" onload=" this.onload=null, this.src='https://scripts.converteai.net/83b4c60d-e68d-40d2-b0a1-a32a0f69a75d/players/6a220893c5d8bc5731dbe82b/v4/embed.html' +(location.search||'?') +'&vl=' +encodeURIComponent(location.href)"></iframe> 
+                    </div> 
+                 </div>
+
+              </div>
+            </div>
+          `;
+          
+          if (!window.converteAiScriptAdded) {
+            var s = document.createElement("script"); 
+            s.src = "https://scripts.converteai.net/lib/js/smartplayer-wc/v4/sdk.js"; 
+            s.async = true; 
+            document.head.appendChild(s);
+            window.converteAiScriptAdded = true;
+          }
+          const wrapper = document.createElement('div');
+          wrapper.innerHTML = videoHtml.trim();
+          
+          // Insere logo APÓS o container dos carrosséis
+          carouselContainer.parentNode.insertBefore(wrapper.firstChild, carouselContainer.nextSibling);
+          
+          videoInjected = true;
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function applyScrollReveal() {
+      if (!document.getElementById('reveal-css')) {
+        const style = document.createElement('style');
+        style.id = 'reveal-css';
+        style.innerHTML = `
+          .reveal-element {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+            will-change: opacity, transform;
+          }
+          .reveal-element.visible {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        `;
+        document.head.appendChild(style);
+      }
+
+      if (!window.revealObserver) {
+        window.revealObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              window.revealObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+      }
+
+      const targets = document.querySelectorAll('h2:not(.reveal-element), h3:not(.reveal-element), p:not(.reveal-element), .border:not(.reveal-element), #bonus-18-pack:not(.reveal-element), #sneak-peek-video:not(.reveal-element), img:not(.reveal-element)');
+      
+      targets.forEach(el => {
+        // Ignora navbar, popup, e carrossel
+        if (el.closest('nav') || el.closest('a[data-fixed="true"]') || el.closest('header')) return;
+        if (el.closest('.fixed.inset-0')) return;
+        if (el.closest('.animate-marquee-left') || el.closest('.animate-marquee-right')) return;
+        // Ignora itens muito pequenos ou dentro de botões
+        if (el.closest('button')) return;
+        
+        // Define um pequeno delay baseado na posição para efeito em cascata (opcional)
+        // Mas a transição CSS já é suave.
+        el.classList.add('reveal-element');
+        window.revealObserver.observe(el);
+      });
+    }
+
+    const observer = new MutationObserver(() => {
+      const heroFixed = fixHero();
+      const packInjected = inject18Pack();
+      const videoInjected = injectSneakPeekVideo();
+      injectMangaCarousels(); // Clona os carrosseis para a área de mangás
+      injectFeatures(); // Chama sempre pois o React pode abrir popups e os LIs aparecem dinamicamente
+      injectFAQKindle(); // Garante o FAQ ali em baixo
+      applyScrollReveal(); // Aplica o efeito de aparecer aos poucos (reveal)
+      if (heroFixed && packInjected && videoInjected) {
+        // Não damos disconnect() para garantir interceptação do Popup depois!
+      }
+    });
+    observer.observe(document.getElementById('root'), { childList: true, subtree: true });
+
+  </script>
+</body>
+
+</html>
