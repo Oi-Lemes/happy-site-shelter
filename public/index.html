@@ -601,59 +601,6 @@
 
 
 
-    let videoInjected = false;
-    function injectSneakPeekVideo() {
-      if (videoInjected) return true;
-      
-      // Encontra os carrosséis
-      const marquees = document.querySelectorAll('.animate-marquee-left, .animate-marquee-right');
-      if (marquees.length > 0) {
-        // Pega o último carrossel (Mangás)
-        const lastMarquee = marquees[marquees.length - 1];
-        const carouselContainer = lastMarquee.closest('.overflow-hidden') || lastMarquee.parentElement;
-        
-        if (carouselContainer && carouselContainer.parentNode) {
-          const videoHtml = `
-            <div id="sneak-peek-video" style="width: 100%; max-width: 800px; margin: 20px auto 60px auto; padding: 20px; text-align: center; display: flex; flex-direction: column; align-items: center; position: relative; z-index: 10;">
-              <h2 style="font-size: clamp(1.8rem, 4.5vw, 2.6rem); font-weight: 800; font-family: 'Inter', sans-serif; margin-bottom: 15px; text-transform: uppercase; letter-spacing: 1px; text-shadow: 0 4px 15px rgba(255,40,0,0.4); color: #fff; line-height: 1.3;">
-                📱 <span style="color: #ffaa00;">POR DENTRO</span> DO APP
-              </h2>
-              <p style="color: #d1d5db; font-size: 1.125rem; font-family: 'Inter', sans-serif; font-weight: 400; margin-bottom: 35px; max-width: 600px; line-height: 1.6;">
-                Dê uma espiada! Veja como é simples, rápido e prático ler seus quadrinhos favoritos com a nossa plataforma.
-              </p>
-              
-              <!-- Container do Vídeo 9:16 (Formato Reels/TikTok) -->
-              <div id="video-placeholder-container" style="width: 100%; max-width: 320px; aspect-ratio: 9/16; background: #0a0a0a; border: 4px solid #222; border-radius: 24px; box-shadow: 0 15px 40px rgba(0,0,0,0.7), 0 0 30px rgba(255, 170, 0, 0.15); overflow: hidden; position: relative; display: flex; justify-content: center; align-items: center; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
-                 
-                 <div id="ifr_6a220893c5d8bc5731dbe82b_wrapper" style="width: 100%; height: 100%;"> 
-                    <div style="position: relative; width: 100%; height: 100%;" id="ifr_6a220893c5d8bc5731dbe82b_aspect"> 
-                       <iframe frameborder="0" allowfullscreen src="about:blank" id="ifr_6a220893c5d8bc5731dbe82b" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" referrerpolicy="origin" onload=" this.onload=null, this.src='https://scripts.converteai.net/83b4c60d-e68d-40d2-b0a1-a32a0f69a75d/players/6a220893c5d8bc5731dbe82b/v4/embed.html' +(location.search||'?') +'&vl=' +encodeURIComponent(location.href)"></iframe> 
-                    </div> 
-                 </div>
-
-              </div>
-            </div>
-          `;
-          
-          if (!window.converteAiScriptAdded) {
-            var s = document.createElement("script"); 
-            s.src = "https://scripts.converteai.net/lib/js/smartplayer-wc/v4/sdk.js"; 
-            s.async = true; 
-            document.head.appendChild(s);
-            window.converteAiScriptAdded = true;
-          }
-          const wrapper = document.createElement('div');
-          wrapper.innerHTML = videoHtml.trim();
-          
-          // Insere logo APÓS o container dos carrosséis
-          carouselContainer.parentNode.insertBefore(wrapper.firstChild, carouselContainer.nextSibling);
-          
-          videoInjected = true;
-          return true;
-        }
-      }
-      return false;
-    }
 
     function applyScrollReveal() {
       if (!document.getElementById('reveal-css')) {
