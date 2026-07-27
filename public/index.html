@@ -445,7 +445,6 @@
       const uniqueRows = Array.from(rowSet);
       
       // Se tivermos as 4 linhas...
-      // Se tivermos as 4 linhas...
       if (uniqueRows.length >= 4) {
          const row1 = uniqueRows[0];
          const row2 = uniqueRows[1];
@@ -600,8 +599,6 @@
     }
 
 
-
-
     function applyScrollReveal() {
       if (!document.getElementById('reveal-css')) {
         const style = document.createElement('style');
@@ -652,7 +649,7 @@
     const observer = new MutationObserver(() => {
       const heroFixed = fixHero();
       const packInjected = inject18Pack();
-      injectMangaCarousels(); // Clona os carrosseis para a área de mangás
+      injectMangaCarousels(); // Junta os carrosseis em: Quadrinhos e Mangás/Manhwas
       injectFeatures(); // Chama sempre pois o React pode abrir popups e os LIs aparecem dinamicamente
       injectFAQKindle(); // Garante o FAQ ali em baixo
       applyScrollReveal(); // Aplica o efeito de aparecer aos poucos (reveal)
