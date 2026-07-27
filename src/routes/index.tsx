@@ -10,7 +10,7 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: "Império dos Quadrinhos - sua loja de HQs." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { "http-equiv": "refresh", content: "0; url=/loja/" },
+      { "http-equiv": "refresh", content: "0; url=/loja/index.html" },
     ],
   }),
   component: Index,
@@ -18,11 +18,11 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   useEffect(() => {
-    window.location.replace("/loja/");
+    window.location.replace("/loja/index.html");
   }, []);
   return (
     <div style={{ padding: 24, fontFamily: "sans-serif" }}>
-      Carregando… <a href="/loja/">Clique aqui se não for redirecionado.</a>
+      Carregando… <a href="/loja/index.html">Clique aqui se não for redirecionado.</a>
     </div>
   );
 }
