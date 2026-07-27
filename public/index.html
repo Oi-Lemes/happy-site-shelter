@@ -652,12 +652,11 @@
     const observer = new MutationObserver(() => {
       const heroFixed = fixHero();
       const packInjected = inject18Pack();
-      const videoInjected = injectSneakPeekVideo();
       injectMangaCarousels(); // Clona os carrosseis para a área de mangás
       injectFeatures(); // Chama sempre pois o React pode abrir popups e os LIs aparecem dinamicamente
       injectFAQKindle(); // Garante o FAQ ali em baixo
       applyScrollReveal(); // Aplica o efeito de aparecer aos poucos (reveal)
-      if (heroFixed && packInjected && videoInjected) {
+      if (heroFixed && packInjected) {
         // Não damos disconnect() para garantir interceptação do Popup depois!
       }
     });
